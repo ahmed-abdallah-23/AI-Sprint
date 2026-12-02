@@ -1,0 +1,30 @@
+{
+    "name": "backend",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "dev": "nodemon server.js",
+        "start": "node server.js",
+        "test": "node --test tests/realtime.test.js tests/aiTasks.test.js tests/api.test.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "@google/genai": "^2.30.0",
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.6",
+        "dotenv": "^18.0.8",
+        "express": "^5.3.0",
+        "jsonwebtoken": "^9.0.2",
+        "mongoose": "^9.11.2",
+        "socket.io": "^4.8.4"
+    },
+    "devDependencies": {
+        "mongodb-memory-server": "^11.4.0",
+        "nodemon": "^3.1.14",
+        "socket.io-client": "^4.8.4"
+    }
+}
