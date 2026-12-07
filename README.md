@@ -85,7 +85,7 @@ docker compose up --build
 
 | Area     | Routes                                                                                                                                                                                                                      |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auth     | `POST /api/auth/register`, `POST /api/auth/login`                                                                                                                                                                           |
+| Auth     | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`                                                                                                                                                       |
 | Projects | `GET/POST /api/projects`, `GET/PUT/DELETE /api/projects/:id`                                                                                                                                                                |
 | Tasks    | `GET /api/tasks` (all), `GET /api/tasks/:projectId`, `POST /api/tasks`, `PUT/DELETE /api/tasks/:id`, `POST /api/tasks/:id/comments`                                                                                         |
 | Members  | `GET/POST /api/members`, `PUT/DELETE /api/members/:id`                                                                                                                                                                      |
@@ -102,14 +102,24 @@ docker compose up --build
 6. Ask the floating assistant "What is left in this sprint?", then export CSV.
 7. Show `docker compose up`.
 
+## Documentation
+
+- [Project Documentation (PDF)](docs/AI-Sprint-Final-Documentation.pdf)
+- [Presentation (PPTX)](docs/AI-Sprint-Presentation.pptx)
+- [API Integration](docs/API-Integration.md)
+- [System Analysis and Design](docs/AI-Sprint-System-Analysis-and-Design.docx)
+- [Setup Guide (PDF)](docs/AI-Sprint-Setup-Guide.pdf)
+
+**Live demo:** https://ai-sprint-nine.vercel.app
+
 ## UI/UX Design
 
 The interface was designed directly in code (no Figma file) using Bootstrap 5 with a black / white / gold theme, a dark/light toggle, and full English/Arabic (RTL) support.
 
-| Landing                                    | Board                                  |
-| ------------------------------------------ | -------------------------------------- |
-| ![Landing](design/screenshots/landing.png) | ![Board](design/screenshots/board.png) |
+| Landing                                    | Projects                                  |
+| ------------------------------------------ | ----------------------------------------- |
+| ![Landing](design/screenshots/landing.png) | ![Projects](design/screenshots/board.png) |
 
-| Dashboard                                      | Insights                                     |
-| ---------------------------------------------- | -------------------------------------------- |
-| ![Dashboard](design/screenshots/dashboard.png) | ![Insights](design/screenshots/insights.png) |
+| Dashboard                                      | Team                                     |
+| ---------------------------------------------- | ---------------------------------------- |
+| ![Dashboard](design/screenshots/dashboard.png) | ![Team](design/screenshots/insights.png) |
