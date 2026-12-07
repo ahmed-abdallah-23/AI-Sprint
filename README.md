@@ -4,17 +4,27 @@ A collaborative tool for development teams. You describe a project goal and the 
 
 **Stack:** React + TypeScript · Bootstrap 5 (react-bootstrap) · Redux Toolkit · Node.js + Express · MongoDB · Google Gemini · Docker
 
+## Prerequisites & Dependencies
+
+- Node.js 18+ and npm
+- MongoDB (local, Docker, or Atlas)
+- Google Gemini API key
+- Docker (optional)
+
+**Main frontend libraries:** react, typescript, react-bootstrap, bootstrap, @reduxjs/toolkit, socket.io-client
+**Main backend libraries:** express, mongoose, jsonwebtoken, socket.io, @google/generative-ai
+
 ## Initiative requirements → where they live
 
-| Requirement | Where |
-|---|---|
-| React + TypeScript, type-safe components | `frontend/src/**/*.tsx`, `types.ts`, `strict` mode |
-| Bootstrap, mobile-first responsive grid | `main.tsx` imports Bootstrap; `row` / `col-*` grids on every page |
-| Advanced components: Modals, Navbar | `components/Modal.tsx` (react-bootstrap Modal), `components/Navbar.tsx` (collapsing Navbar), Dropdown menu |
-| Prompt engineering: goal → user stories + acceptance criteria | `backend/routes/ai.js` → `/api/ai/generate-sprint` (context-aware: project, team roles, existing tasks) |
-| Redux Toolkit, real-time task updates for the team | `frontend/src/store/*` (projects / tasks / members slices) + **WebSockets (Socket.io)**: `backend/utils/realtime.js` pushes every change, `frontend/src/hooks/useRealtime.ts` refreshes the Redux store. `hooks/usePolling.ts` stays as a fallback if the socket drops |
-| Node + Express REST API storing tasks in MongoDB | `backend/routes/*`, `backend/models/*` |
-| Docker | `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile` |
+| Requirement                                                   | Where                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React + TypeScript, type-safe components                      | `frontend/src/**/*.tsx`, `types.ts`, `strict` mode                                                                                                                                                                                                                     |
+| Bootstrap, mobile-first responsive grid                       | `main.tsx` imports Bootstrap; `row` / `col-*` grids on every page                                                                                                                                                                                                      |
+| Advanced components: Modals, Navbar                           | `components/Modal.tsx` (react-bootstrap Modal), `components/Navbar.tsx` (collapsing Navbar), Dropdown menu                                                                                                                                                             |
+| Prompt engineering: goal → user stories + acceptance criteria | `backend/routes/ai.js` → `/api/ai/generate-sprint` (context-aware: project, team roles, existing tasks)                                                                                                                                                                |
+| Redux Toolkit, real-time task updates for the team            | `frontend/src/store/*` (projects / tasks / members slices) + **WebSockets (Socket.io)**: `backend/utils/realtime.js` pushes every change, `frontend/src/hooks/useRealtime.ts` refreshes the Redux store. `hooks/usePolling.ts` stays as a fallback if the socket drops |
+| Node + Express REST API storing tasks in MongoDB              | `backend/routes/*`, `backend/models/*`                                                                                                                                                                                                                                 |
+| Docker                                                        | `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile`                                                                                                                                                                                                      |
 
 ## Features
 
@@ -73,14 +83,14 @@ docker compose up --build
 
 ## API (all routes except `/api/auth/*` and `/api/health` need `Authorization: Bearer <token>`)
 
-| Area | Routes |
-|---|---|
-| Auth | `POST /api/auth/register`, `POST /api/auth/login` |
-| Projects | `GET/POST /api/projects`, `GET/PUT/DELETE /api/projects/:id` |
-| Tasks | `GET /api/tasks` (all), `GET /api/tasks/:projectId`, `POST /api/tasks`, `PUT/DELETE /api/tasks/:id`, `POST /api/tasks/:id/comments` |
-| Members | `GET/POST /api/members`, `PUT/DELETE /api/members/:id` |
-| Activity | `GET /api/activity?projectId=` |
-| AI | `POST /api/ai/generate-sprint` (`{ projectId, goal, count }`, count 3–20), `/api/ai/tasks/:id/subtasks`, `/api/ai/tasks/:id/regenerate`, `/api/ai/projects/:id/auto-assign`, `/api/ai/projects/:id/standup`, `/api/ai/chat` |
+| Area     | Routes                                                                                                                                                                                                                      |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Auth     | `POST /api/auth/register`, `POST /api/auth/login`                                                                                                                                                                           |
+| Projects | `GET/POST /api/projects`, `GET/PUT/DELETE /api/projects/:id`                                                                                                                                                                |
+| Tasks    | `GET /api/tasks` (all), `GET /api/tasks/:projectId`, `POST /api/tasks`, `PUT/DELETE /api/tasks/:id`, `POST /api/tasks/:id/comments`                                                                                         |
+| Members  | `GET/POST /api/members`, `PUT/DELETE /api/members/:id`                                                                                                                                                                      |
+| Activity | `GET /api/activity?projectId=`                                                                                                                                                                                              |
+| AI       | `POST /api/ai/generate-sprint` (`{ projectId, goal, count }`, count 3–20), `/api/ai/tasks/:id/subtasks`, `/api/ai/tasks/:id/regenerate`, `/api/ai/projects/:id/auto-assign`, `/api/ai/projects/:id/standup`, `/api/ai/chat` |
 
 ## Suggested demo flow
 
@@ -91,3 +101,15 @@ docker compose up --build
 5. Drag tasks across the board; open **Insights** for the burndown.
 6. Ask the floating assistant "What is left in this sprint?", then export CSV.
 7. Show `docker compose up`.
+
+## UI/UX Design
+
+The interface was designed directly in code (no Figma file) using Bootstrap 5 with a black / white / gold theme, a dark/light toggle, and full English/Arabic (RTL) support.
+
+| Landing                                    | Board                                  |
+| ------------------------------------------ | -------------------------------------- |
+| ![Landing](design/screenshots/landing.png) | ![Board](design/screenshots/board.png) |
+
+| Dashboard                                      | Insights                                     |
+| ---------------------------------------------- | -------------------------------------------- |
+| ![Dashboard](design/screenshots/dashboard.png) | ![Insights](design/screenshots/insights.png) |
